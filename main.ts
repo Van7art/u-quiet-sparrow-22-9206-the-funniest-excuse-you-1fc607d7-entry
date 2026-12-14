@@ -9,8 +9,8 @@ const trimmed: string = line.trim();
 if (trimmed.length === 0) {
   throw new Error("Entry line must be non-empty.");
 }
-if (trimmed.includes("\n") || trimmed.includes("\r")) {
-  throw new Error("Entry line must be a single line.");
+if (/[\r\n\t]/.test(trimmed) || trimmed.includes("  ")) {
+  throw new Error("Entry line must be a single clean line.");
 }
 if (trimmed.length > 120) {
   throw new Error(`Entry line is ${trimmed.length} characters; max is 120.`);
